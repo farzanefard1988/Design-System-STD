@@ -1,0 +1,42 @@
+/* Shared base for all preview cards */
+@import url("../colors_and_type.css");
+
+html, body {
+  margin: 0;
+  padding: 24px;
+  background: #ffffff;
+  color: var(--fg-1);
+  font-family: var(--font-en);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; gap: 12px; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; color: var(--fg-3); }
+.muted { color: var(--fg-3); }
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.swatch .chip {
+  height: 56px;
+  border-radius: 8px;
+  border: 1px solid rgba(9, 12, 21, 0.06);
+}
+.swatch .name {
+  font-size: 11px;
+  color: var(--fg-2);
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.swatch .hex {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10px;
+  color: var(--fg-4);
+}

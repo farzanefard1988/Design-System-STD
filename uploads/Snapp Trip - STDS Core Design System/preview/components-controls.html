@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  .row-spread { display:flex; gap:24px; align-items:center; }
+  /* Checkbox */
+  .cb { display:inline-flex; align-items:center; gap:8px; font:500 13px/20px var(--font-en); color:#202939; }
+  .cb-box { width:20px; height:20px; border-radius:6px; border:2px solid #9aa4b2; background:#fff; display:inline-flex; align-items:center; justify-content:center; color:#fff; }
+  .cb-box.checked { background:#f53d46; border-color:#f53d46; }
+  .cb-box.checked::after { content:'✓'; font-size:12px; font-weight:700 }
+  .cb-box.indeterminate { background:#f53d46; border-color:#f53d46; }
+  .cb-box.indeterminate::after { content:''; width:10px; height:2px; background:#fff; }
+  /* Radio */
+  .rb { display:inline-flex; align-items:center; gap:8px; font:500 13px/20px var(--font-en); color:#202939; }
+  .rb-circle { width:20px; height:20px; border-radius:9999px; border:2px solid #9aa4b2; background:#fff; display:inline-flex; align-items:center; justify-content:center; }
+  .rb-circle.checked { border-color:#f53d46 }
+  .rb-circle.checked::after { content:''; width:10px; height:10px; border-radius:9999px; background:#f53d46; }
+  /* Switch */
+  .sw { width:40px; height:24px; border-radius:9999px; background:#cdd5df; position:relative; transition:background 150ms; cursor:pointer; }
+  .sw::after { content:''; position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:9999px; background:#fff; transition:left 150ms; box-shadow:0 1px 2px rgba(0,0,0,.2); }
+  .sw.on { background:#f53d46 }
+  .sw.on::after { left: 18px; }
+</style></head><body>
+<div class="col" style="gap:18px">
+  <div class="row-spread">
+    <span class="cb"><span class="cb-box checked"></span>Direct flights only</span>
+    <span class="cb"><span class="cb-box indeterminate"></span>Select all (3 of 5)</span>
+    <span class="cb"><span class="cb-box"></span>Refundable</span>
+  </div>
+  <div class="row-spread">
+    <span class="rb"><span class="rb-circle checked"></span>Economy</span>
+    <span class="rb"><span class="rb-circle"></span>Business</span>
+    <span class="rb"><span class="rb-circle"></span>First class</span>
+  </div>
+  <div class="row-spread">
+    <span class="cb" style="gap:12px"><span class="sw on"></span>Auto-renew booking</span>
+    <span class="cb" style="gap:12px"><span class="sw"></span>SMS notifications</span>
+    <span class="cb" style="gap:12px"><span class="sw on"></span>Email receipt</span>
+  </div>
+</div>
+</body></html>

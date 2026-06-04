@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  .field { display:flex; flex-direction:column; gap:6px; flex:1; min-width:0 }
+  .field > label { font:500 11px/16px var(--font-en); color:#4b5565 }
+  .input { display:flex; align-items:center; gap:8px; padding:12px; border-radius:12px; border:1px solid #9aa4b2; background:#fff; transition:border-color 150ms; }
+  .input:focus-within { border-color:#22358c; box-shadow:0 0 0 3px rgba(34,53,140,.12); }
+  .input.error { border-color:#b42318 }
+  .input.error:focus-within { box-shadow:0 0 0 3px rgba(180,35,24,.12); }
+  .input.disabled { background:#f2f5f8; border-color:#cdd5df; color:#9aa4b2; cursor:not-allowed; }
+  .input input { flex:1; border:0; outline:0; font:400 14px/24px var(--font-en); background:transparent; min-width:0; color:#121926; }
+  .input input::placeholder { color:#697586; }
+  .helper { font:400 11px/16px var(--font-en); color:#4b5565 }
+  .helper.error { color:#b42318 }
+  .ico { width:20px; height:20px; color:#697586; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; }
+</style></head><body>
+<div class="row" style="gap:14px; align-items:flex-start;">
+  <div class="field">
+    <label>Origin city</label>
+    <div class="input">
+      <span class="ico">✈</span>
+      <input value="Tehran (IKA)" />
+    </div>
+    <div class="helper">Where are you flying from?</div>
+  </div>
+  <div class="field">
+    <label>Email</label>
+    <div class="input error">
+      <span class="ico" style="color:#b42318">✉</span>
+      <input value="not-an-email" />
+    </div>
+    <div class="helper error">Enter a valid email address.</div>
+  </div>
+  <div class="field">
+    <label>Promo code</label>
+    <div class="input disabled">
+      <input value="" placeholder="Locked after booking" disabled />
+    </div>
+    <div class="helper">Codes can&rsquo;t be added at this stage.</div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <title>Snapp Trip — UI Kit</title>
+  <link rel="stylesheet" href="../../colors_and_type.css" />
+  <link rel="stylesheet" href="../../tokens.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+  <style>
+    html, body { margin: 0; padding: 0; background: #11111a; height: 100%; }
+    body {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh;
+      background: radial-gradient(circle at 30% 20%, #1e1b4b 0%, #0d0a26 60%, #06051a 100%);
+    }
+    .scene { display: flex; gap: 28px; padding: 32px; }
+    .label-strip {
+      position: absolute; top: -28px; left: 50%; transform: translateX(-50%);
+      color: rgba(255,255,255,.55); font: 500 11px/1 "Inter", sans-serif;
+      white-space: nowrap;
+    }
+    .device-wrap { position: relative; }
+  </style>
+</head>
+<body data-screen-label="01 Snapp Trip mobile app">
+
+<div class="scene" id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<!-- tokens (vanilla JS) -->
+<script src="tokens.js"></script>
+
+<!-- iOS frame (JSX) -->
+<script type="text/babel" src="ios-frame.jsx"></script>
+
+<!-- primitives + screens (JSX) -->
+<script type="text/babel" src="Primitives.jsx"></script>
+<script type="text/babel" src="TabBar.jsx"></script>
+<script type="text/babel" src="HomeScreen.jsx"></script>
+<script type="text/babel" src="SearchResultsScreen.jsx"></script>
+<script type="text/babel" src="FlightDetailScreen.jsx"></script>
+<script type="text/babel" src="ConfirmationScreen.jsx"></script>
+<script type="text/babel" src="TripsScreen.jsx"></script>
+
+<script type="text/babel">
+const { useState } = React;
+
+function Screen({ label, children }) {
+  return (
+    <div className="device-wrap">
+      <div className="label-strip">{label}</div>
+      <IOSDevice width={360} height={760}>
+        <div style={{ position: 'relative', height: '100%', overflow: 'hidden', paddingTop: 50 }}>
+          <div style={{ height: '100%', overflow: 'auto' }}>{children}</div>
+        </div>
+      </IOSDevice>
+    </div>
+  );
+}
+
+function App() {
+  const [tab, setTab] = useState('home');
+  const [flight, setFlight] = useState(window.FLIGHTS && window.FLIGHTS[0]);
+
+  return <>
+    <Screen label="01 · Home + venture grid">
+      <HomeScreen onSearchFlight={() => {}} />
+      <TabBar active={tab} onChange={setTab} />
+    </Screen>
+    <Screen label="02 · Flight search results">
+      <SearchResultsScreen onBack={() => {}} onSelect={(f) => setFlight(f)} />
+    </Screen>
+    <Screen label="03 · Flight detail">
+      <FlightDetailScreen flight={flight} onBack={() => {}} onBook={() => {}} />
+    </Screen>
+    <Screen label="04 · Booking confirmed">
+      <ConfirmationScreen flight={flight} onHome={() => {}} />
+    </Screen>
+    <Screen label="05 · My trips">
+      <TripsScreen />
+      <TabBar active="trips" onChange={() => {}} />
+    </Screen>
+  </>;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

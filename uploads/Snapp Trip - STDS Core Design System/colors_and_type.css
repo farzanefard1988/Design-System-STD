@@ -1,0 +1,342 @@
+/* =============================================================
+ * Snapp Trip — STDS Core
+ * colors_and_type.css
+ *
+ * Hand-curated semantic CSS vars (mirroring the Tokens-Studio
+ * export in tokens.css) + typography role classes.
+ *
+ * Latin: Inter (original)        — Google Fonts
+ * Persian: IRANSansX (original)  — NOT bundled, substituted with Vazirmatn
+ *
+ * → Drop IRANSansX .woff2 files into ./fonts/ and the first
+ *   @font-face block below will pick them up. Until then,
+ *   Vazirmatn (Google Fonts) is the fallback.
+ * ============================================================= */
+
+/* ── Font imports ───────────────────────────────────────────── */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap");
+
+/* Real IRANSansX — drop the files into ./fonts/ and these take precedence
+   over the Vazirmatn fallback below. Variable-font version is preferred
+   (full 100–900 weight axis in one file); static cuts are also accepted. */
+
+/* Variable: IRANSansXVF (preferred — one file, all weights) */
+@font-face {
+  font-family: "IRANSansX";
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: local("IRANSansXVF"),
+       local("IRANSansXFaNum-Variable"),
+       url("./fonts/IRANSansXVF.woff2") format("woff2-variations"),
+       url("./fonts/IRANSansXVF.woff2") format("woff2");
+}
+
+/* Static cuts (used as fallbacks when VF file isn't present) */
+@font-face {
+  font-family: "IRANSansX";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: local("IRANSansX"),
+       url("./fonts/IRANSansX-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IRANSansX";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: local("IRANSansX Medium"),
+       url("./fonts/IRANSansX-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IRANSansX";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: local("IRANSansX DemiBold"),
+       url("./fonts/IRANSansX-DemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IRANSansX";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: local("IRANSansX Bold"),
+       url("./fonts/IRANSansX-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IRANSansX";
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: local("IRANSansX ExtraBold"),
+       url("./fonts/IRANSansX-ExtraBold.woff2") format("woff2");
+}
+
+/* ── Variables ──────────────────────────────────────────────── */
+
+:root {
+  /* Font stacks. RTL/Persian first; latin chrome falls through to Inter. */
+  --font-fa: "IRANSansX", "Vazirmatn", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-en: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-en);
+
+  /* ── Foreground (content) ─────────────────────────────────── */
+  --fg-1: #121926;          /* color.base.grey.900  — primary text */
+  --fg-2: #364152;          /* color.base.grey.700  — secondary text */
+  --fg-3: #4b5565;          /* color.base.grey.600  — caption */
+  --fg-4: #697586;          /* color.base.grey.500  — placeholder */
+  --fg-5: #9aa4b2;          /* color.base.grey.400  — disabled */
+  --fg-on-primary: #ffffff; /* white on red/secondary/etc */
+  --fg-link: #22358c;       /* trip_secondary.700 */
+  --fg-visited: #9f1ab1;    /* fuchsia.700 */
+
+  /* ── Surface / background ─────────────────────────────────── */
+  --bg-1: #ffffff;          /* default page bg */
+  --bg-2: #f9f9fb;          /* secondary surface (gray_cool.50) */
+  --bg-3: #eff1f5;          /* tertiary (gray_cool.100) */
+  --bg-disabled: #e3e8ef;
+  --bg-scrim: rgba(9, 12, 21, 0.4);
+
+  /* Brand surface colors (the 500-Main / hovered / pressed triad) */
+  --primary: #f53d46;       /* trip_primary.500-Main */
+  --primary-hover: #db242d; /* trip_primary.600 */
+  --primary-pressed: #c20000;/* trip_primary.700 */
+  --primary-soft: rgba(245, 61, 70, 0.1);   /* a10 */
+  --primary-ghost: rgba(245, 61, 70, 0.16); /* a16 */
+
+  --secondary: #575eff;     /* snapp_secondary.500-Main */
+  --secondary-hover: #3e45e5;
+  --secondary-pressed: #242bcc;
+  --secondary-soft: rgba(87, 94, 255, 0.1);
+
+  --tertiary: #17245f;      /* trip_secondary.800-Main */
+  --tertiary-hover: #111a46;
+  --tertiary-pressed: #0c1331;
+
+  /* ── Status / semantic colors ─────────────────────────────── */
+  --error: #d92d20;         /* red.600 */
+  --warning: #f28d08;       /* orange.500 */
+  --success: #13b476;       /* green.500 */
+  --info: #2e90fa;          /* blue.500 */
+  --away: #eaaa08;          /* yellow.500 */
+  --feature: #d138f0;       /* fuchsia.500 */
+  --verified: #06aed4;      /* cyan.500 */
+
+  /* ── Borders ──────────────────────────────────────────────── */
+  --border-base: #f2f5f8;
+  --border-default: #9aa4b2;
+  --border-disabled: #cdd5df;
+  --border-primary: #c20000;
+  --border-info: #175cd3;
+  --border-success: #09734a;
+  --border-warning: #b54708;
+  --border-error: #b42318;
+
+  /* ── Type scale (px) ──────────────────────────────────────── */
+  --fs-2xs: 10px;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 14px;
+  --fs-lg: 16px;
+  --fs-2xl: 18px;
+  --fs-3xl: 20px;
+  --fs-4xl: 22px;
+  --fs-5xl: 24px;
+  --fs-6xl: 28px;
+  --fs-7xl: 32px;
+  --fs-8xl: 36px;
+  --fs-9xl: 40px;
+  --fs-10xl: 48px;
+
+  /* ── Radii ────────────────────────────────────────────────── */
+  --r-none: 0;
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-xl: 12px;      /* default for buttons/cards/inputs */
+  --r-2xl: 16px;
+  --r-3xl: 24px;
+  --r-4xl: 32px;
+  --r-full: 9999px;
+
+  /* ── Spacing scale (px) ───────────────────────────────────── */
+  --sp-0: 0;
+  --sp-0-5: 2px;
+  --sp-1: 4px;
+  --sp-1-5: 6px;
+  --sp-2: 8px;
+  --sp-2-5: 10px;
+  --sp-3: 12px;
+  --sp-3-5: 14px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 28px;
+  --sp-8: 32px;
+  --sp-9: 36px;
+  --sp-10: 40px;
+  --sp-11: 44px;
+  --sp-12: 48px;
+  --sp-14: 56px;
+  --sp-16: 64px;
+  --sp-18: 72px;
+  --sp-20: 80px;
+  --sp-24: 96px;
+
+  /* ── Strokes ──────────────────────────────────────────────── */
+  --stroke-1: 1px;
+  --stroke-2: 2px;
+  --stroke-4: 4px;
+
+  /* ── Elevation (two-layer drop shadows) ───────────────────── */
+  --elevation-1: 0 1px 3px 1px rgba(54, 65, 82, 0.10), 0 1px 2px 0 rgba(54, 65, 82, 0.16);
+  --elevation-2: 0 2px 6px 2px rgba(54, 65, 82, 0.10), 0 1px 2px 0 rgba(54, 65, 82, 0.16);
+  --elevation-3: 0 4px 8px 3px rgba(54, 65, 82, 0.10), 0 1px 3px 0 rgba(54, 65, 82, 0.16);
+  --elevation-4: 0 6px 10px 4px rgba(54, 65, 82, 0.10), 0 2px 3px 0 rgba(54, 65, 82, 0.16);
+  --elevation-5: 0 8px 12px 6px rgba(54, 65, 82, 0.10), 0 4px 4px 0 rgba(54, 65, 82, 0.16);
+
+  /* ── Composite surface gradients ──────────────────────────── */
+  --grad-primary: linear-gradient(180deg, #f53d46 0%, #db242d 100%);
+  --grad-primary-hover: linear-gradient(180deg, #db242d 0%, #c20000 100%);
+  --grad-primary-pressed: linear-gradient(180deg, #c20000 0%, #940000 100%);
+  --grad-secondary: linear-gradient(180deg, #575eff 0%, #3e45e5 100%);
+  --grad-neutral: linear-gradient(180deg, #384250 0%, #1f2a37 100%);
+
+  /* ── Motion ───────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+}
+
+[data-theme="dark"] {
+  --fg-1: #ffffff;
+  --fg-2: #f2f5f8;
+  --fg-3: #cdd5df;
+  --fg-4: #697586;
+  --fg-5: #4b5565;
+  --fg-on-primary: #ffffff;
+  --fg-link: #c1caf0;
+  --fg-visited: #f6d0fe;
+
+  --bg-1: #0d121c;          /* gray_neutral.950 */
+  --bg-2: #111927;          /* gray_neutral.900 */
+  --bg-3: #1f2a37;          /* gray_neutral.800 */
+  --bg-disabled: #202939;
+  --bg-scrim: rgba(0, 0, 0, 0.7);
+
+  --primary: #f99499;       /* trip_primary.300 in dark */
+  --primary-hover: #fbb6ba;
+  --primary-pressed: #fddddf;
+
+  --secondary: #9ea2ff;
+  --secondary-hover: #bdc0ff;
+  --secondary-pressed: #dbddff;
+
+  --border-base: #1f2a37;
+  --border-default: #4b5565;
+  --border-disabled: #364152;
+}
+
+/* ── Base reset ─────────────────────────────────────────────── */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-1);
+  color: var(--fg-1);
+  font-family: var(--font-en);
+  font-size: var(--fs-base);
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[dir="rtl"], [dir="rtl"] body { font-family: var(--font-fa); }
+
+* { box-sizing: border-box; }
+
+/* ── Typography roles ───────────────────────────────────────── */
+/* English (Inter) — the default. Add .fa-* prefix or set dir=rtl
+   for the Persian (IRANSansX) variant which adjusts weights. */
+
+.display-large    { font: 400 var(--fs-10xl)/72px var(--font-en); letter-spacing: 0.01em; }
+.display-medium   { font: 400 var(--fs-9xl)/64px  var(--font-en); letter-spacing: 0.01em; }
+.display-small    { font: 400 var(--fs-8xl)/56px  var(--font-en); letter-spacing: 0.01em; }
+.display-large-bold  { font-weight: 800; }
+.display-medium-bold { font-weight: 800; }
+.display-small-bold  { font-weight: 800; }
+
+.headline-large   { font: 500 var(--fs-7xl)/48px var(--font-en); }
+.headline-medium  { font: 500 var(--fs-6xl)/40px var(--font-en); }
+.headline-small   { font: 500 var(--fs-5xl)/36px var(--font-en); }
+.headline-large-bold  { font-weight: 700; }
+.headline-medium-bold { font-weight: 700; }
+.headline-small-bold  { font-weight: 700; }
+
+.title-xlarge     { font: 600 var(--fs-4xl)/36px var(--font-en); }
+.title-large      { font: 600 var(--fs-3xl)/32px var(--font-en); }
+.title-medium     { font: 600 var(--fs-2xl)/32px var(--font-en); }
+.title-small      { font: 600 var(--fs-lg)/28px  var(--font-en); }
+.title-xsmall     { font: 600 var(--fs-base)/24px var(--font-en); }
+
+.body-xlarge      { font: 400 var(--fs-2xl)/32px var(--font-en); }
+.body-large       { font: 400 var(--fs-lg)/28px  var(--font-en); }
+.body-medium      { font: 400 var(--fs-base)/24px var(--font-en); }
+.body-small       { font: 400 var(--fs-sm)/20px  var(--font-en); }
+
+.label-xlarge     { font: 500 var(--fs-lg)/20px  var(--font-en); }
+.label-large      { font: 500 var(--fs-base)/16px var(--font-en); }
+.label-medium     { font: 500 var(--fs-sm)/16px  var(--font-en); }
+.label-small      { font: 500 var(--fs-xs)/12px  var(--font-en); }
+.label-xsmall     { font: 500 var(--fs-2xs)/12px var(--font-en); }
+.label-xlarge-bold { font-weight: 700; }
+.label-large-bold  { font-weight: 700; }
+.label-medium-bold { font-weight: 700; }
+.label-small-bold  { font-weight: 700; }
+.label-xsmall-bold { font-weight: 700; }
+
+/* Persian variants — IRANSansX uses DemiBold (600) where Latin uses SemiBold,
+   and Medium weight reads slightly heavier than Inter Medium at the same
+   weight number — so titles and labels are mapped to the equivalent
+   Persian weights. */
+[dir="rtl"] .display-large,
+[dir="rtl"] .display-medium,
+[dir="rtl"] .display-small,
+[dir="rtl"] .headline-large,
+[dir="rtl"] .headline-medium,
+[dir="rtl"] .headline-small,
+[dir="rtl"] .title-xlarge,
+[dir="rtl"] .title-large,
+[dir="rtl"] .title-medium,
+[dir="rtl"] .title-small,
+[dir="rtl"] .title-xsmall,
+[dir="rtl"] .body-xlarge,
+[dir="rtl"] .body-large,
+[dir="rtl"] .body-medium,
+[dir="rtl"] .body-small,
+[dir="rtl"] .label-xlarge,
+[dir="rtl"] .label-large,
+[dir="rtl"] .label-medium,
+[dir="rtl"] .label-small,
+[dir="rtl"] .label-xsmall {
+  font-family: var(--font-fa);
+}
+
+/* Generic HTML element roles — sensible defaults if you don't add classes */
+h1 { font: 700 var(--fs-7xl)/48px var(--font-sans); margin: 0; }
+h2 { font: 700 var(--fs-6xl)/40px var(--font-sans); margin: 0; }
+h3 { font: 600 var(--fs-5xl)/36px var(--font-sans); margin: 0; }
+h4 { font: 600 var(--fs-3xl)/32px var(--font-sans); margin: 0; }
+h5 { font: 600 var(--fs-2xl)/28px var(--font-sans); margin: 0; }
+h6 { font: 600 var(--fs-lg)/24px var(--font-sans); margin: 0; }
+p  { font: 400 var(--fs-base)/24px var(--font-sans); margin: 0; }
+small { font-size: var(--fs-sm); line-height: 20px; }
+a { color: var(--fg-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, kbd { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.92em; }

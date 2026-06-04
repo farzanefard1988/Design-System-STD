@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  .crumbs { display:flex; align-items:center; gap:6px; font:500 12px/16px var(--font-en); color:#4b5565; }
+  .crumbs a { color:#4b5565; }
+  .crumbs a:hover { color:#22358c; text-decoration:underline; }
+  .crumbs .sep { color:#9aa4b2; }
+  .crumbs .cur { color:#121926; font-weight:600; }
+
+  .pagination { display:flex; gap:4px; align-items:center; }
+  .pg { width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; font:600 13px/1 var(--font-en); color:#364152; border:1px solid #e3e8ef; background:#fff; cursor:pointer; }
+  .pg:hover { background:#f2f5f8 }
+  .pg.active { background:linear-gradient(180deg,#f53d46,#db242d); color:#fff; border-color:transparent; }
+  .pg.ico { color:#4b5565 }
+
+  .toast { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; background:#202939; color:#fff; border-radius:12px; box-shadow: 0 4px 8px 3px rgba(54,65,82,.10), 0 1px 3px 0 rgba(54,65,82,.16); font:500 13px/1 var(--font-en); }
+  .toast .dot { width:8px; height:8px; border-radius:9999px; background:#13b476; }
+</style></head><body>
+<div class="col" style="gap:18px">
+  <div class="crumbs"><a>Home</a><span class="sep">›</span><a>Flights</a><span class="sep">›</span><a>Tehran</a><span class="sep">›</span><span class="cur">Tehran → Mashhad</span></div>
+  <div class="pagination">
+    <span class="pg ico">‹</span>
+    <span class="pg">1</span>
+    <span class="pg active">2</span>
+    <span class="pg">3</span>
+    <span class="pg">4</span>
+    <span class="pg">…</span>
+    <span class="pg">17</span>
+    <span class="pg ico">›</span>
+  </div>
+  <div class="row" style="gap:14px"><div class="toast"><span class="dot"></span>Booking saved to trips.</div></div>
+</div>
+</body></html>
